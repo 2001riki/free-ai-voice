@@ -13,7 +13,7 @@
 // Visitors cannot change these values from the public page.
 // 1) postId:      ID from your post link (replace placeholder).
 //                 Step 1 checks the pasted link contains it.
-// 2) continueUrl: where Continue goes after unlock
+// 2) continueUrl: "Unlock main content" destination
 //                 (default: Digital Earning blog).
 // 3) followUrl:   Step 2 Follow button destination.
 // ============================================================
@@ -42,23 +42,21 @@ const CONFIG = {
   .card { background: #ffffff0d; border: 1px solid #ffffff1f; border-radius: 24px; padding: 1.75rem; box-shadow: 0 24px 60px #0008; backdrop-filter: blur(8px); }
   .card h2 { margin: 0 0 .35rem; font-size: 1.45rem; }
   .card .sub { color: #94a3b8; margin: 0 0 1.5rem; line-height: 1.5; }
-  .step { border: 1px solid #ffffff1a; background: #ffffff08; border-radius: 16px; padding: 1.1rem; margin-bottom: 1rem; }
+  .step { border: 1px solid #ffffff1a; background: #ffffff08; border-radius: 16px; padding: 1.1rem; margin-bottom: 1rem; transition: opacity .25s; }
   .step.done { border-color: #22c55e88; }
+  .step.locked { opacity: .45; }
   .step-head { display: flex; align-items: center; gap: .65rem; font-weight: 700; margin-bottom: .6rem; }
   .num { display: inline-flex; width: 1.7rem; height: 1.7rem; flex: none; align-items: center; justify-content: center; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #7c3aed); }
   .step.done .num { background: #16a34a; }
   .step p { color: #94a3b8; margin: 0 0 .8rem; line-height: 1.5; font-size: .95rem; }
-  input[type="url"] { width: 100%; padding: .85rem 1rem; border-radius: 12px; border: 1px solid #475569; background: #0b1120; color: #f8fafc; font-size: 1rem; }
+  input[type="url"] { width: 100%; padding: .85rem 1rem; border-radius: 12px; border: 1px solid #475569; background: #0b1120; color: #f8fafc; font-size: 1rem; margin-bottom: .8rem; }
   input[type="url"]:focus { outline: 2px solid #7c3aed; border-color: transparent; }
   .msg { min-height: 1.4em; font-size: .9rem; margin: .6rem 0 0; color: #fbbf24; }
   .msg.ok { color: #4ade80; }
   a.button, button.button { display: block; width: 100%; text-align: center; padding: 1rem 1.5rem; background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; text-decoration: none; border: 0; border-radius: 14px; font-weight: 700; font-size: 1.05rem; cursor: pointer; box-shadow: 0 12px 30px #2563eb55; }
   a.button:hover, button.button:hover:not(:disabled) { filter: brightness(1.12); }
-  button.button:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+  button.button:disabled, a.button[aria-disabled="true"] { opacity: .45; cursor: not-allowed; box-shadow: none; pointer-events: none; }
   a.button.secondary { background: #f8fafc; color: #0b1120; box-shadow: none; }
-  #continue-wrap { display: none; margin-top: 1rem; }
-  #continue-wrap.show { display: block; }
-  .unlock-note { text-align: center; color: #4ade80; font-weight: 600; margin: 0 0 .75rem; }
   footer { margin-top: 1.25rem; text-align: center; font-size: .85rem; color: #64748b; }
 </style>
 </head>
@@ -77,25 +75,22 @@ const CONFIG = {
     <p class="honest">Honest note: tools, features and free plans change often and are set by each tool's own site — always check there. Nothing here promises income or results; test, learn and decide for yourself.</p>
   </section>
   <section class="card" aria-label="Unlock steps">
-    <h2>🔓 Unlock to continue</h2>
-    <p class="sub">Two quick steps, then your Continue link unlocks.</p>
+    <h2>🔓 Unlock the main content</h2>
+    <p class="sub">Two quick steps, then the main content unlocks.</p>
     <div class="step" id="step1">
       <div class="step-head"><span class="num" id="step1-num">1</span> Paste the post link</div>
-      <p>Paste the link of the @EmmaWorkflow post that brought you here.</p>
+      <p>Paste the link of the @EmmaWorkflow post that brought you here, then press Continue.</p>
       <input type="url" id="post-link" placeholder="https://x.com/EmmaWorkflow/status/…" autocomplete="off" inputmode="url">
+      <button class="button" id="step1-continue" type="button">Continue →</button>
       <p class="msg" id="step1-msg" role="status"></p>
     </div>
-    <div class="step" id="step2">
+    <div class="step locked" id="step2">
       <div class="step-head"><span class="num" id="step2-num">2</span> Follow @EmmaWorkflow</div>
       <p>Follow for daily AI tool tests, prompts and workflows.</p>
-      <a class="button secondary" id="follow-button" href="#" target="_blank" rel="noopener">Follow @EmmaWorkflow</a>
+      <a class="button secondary" id="follow-button" href="#" target="_blank" rel="noopener" aria-disabled="true">Follow @EmmaWorkflow</a>
       <p class="msg" id="step2-msg" role="status"></p>
     </div>
-    <button class="button" id="unlock-button" type="button" disabled>🔒 Complete both steps to unlock</button>
-    <div id="continue-wrap">
-      <p class="unlock-note">✅ Unlocked — you're in!</p>
-      <a class="button" id="continue-button" href="#" rel="noopener">Continue →</a>
-    </div>
+    <a class="button" id="unlock-button" href="#" rel="noopener" aria-disabled="true">🔒 Unlock main content</a>
     <footer>Free AI Tools &amp; Workflows · EmmaWorkflow</footer>
   </section>
 </div>
@@ -104,54 +99,66 @@ const CONFIG = {
   var input = document.getElementById("post-link");
   var step1 = document.getElementById("step1"), step2 = document.getElementById("step2");
   var msg1 = document.getElementById("step1-msg"), msg2 = document.getElementById("step2-msg");
+  var continueBtn = document.getElementById("step1-continue");
   var follow = document.getElementById("follow-button");
   var unlock = document.getElementById("unlock-button");
-  var wrap = document.getElementById("continue-wrap");
-  var cont = document.getElementById("continue-button");
   follow.href = CONFIG.followUrl;
-  cont.href = CONFIG.continueUrl;
   var isPlaceholder = !CONFIG.postId || CONFIG.postId === "REPLACE_WITH_YOUR_POST_ID";
   var step1Done = false, step2Done = false;
-  function checkPostLink() {
-    var value = input.value.trim();
-    if (!value) { step1Done = false; msg1.textContent = ""; msg1.className = "msg"; }
-    else if (!/^https?:\/\//i.test(value)) { step1Done = false; msg1.textContent = "That doesn't look like a link — paste the full post URL."; msg1.className = "msg"; }
-    else if (isPlaceholder) {
+  function validPostLink(value) {
+    if (!/^https?:\/\//i.test(value)) return false;
+    if (isPlaceholder) {
       // Preview mode until the owner sets CONFIG.postId in the repo:
       // accept an X/Twitter post link.
-      step1Done = /(x\.com|twitter\.com)\//i.test(value) && /status\//i.test(value);
-      msg1.textContent = step1Done ? "✓ Post link accepted." : "Paste an X post link (x.com/…/status/…).";
-      msg1.className = step1Done ? "msg ok" : "msg";
-    } else {
-      step1Done = value.indexOf(CONFIG.postId) !== -1;
-      msg1.textContent = step1Done ? "✓ Post link verified." : "This link doesn't match the original post — check and try again.";
-      msg1.className = step1Done ? "msg ok" : "msg";
+      return /(x\.com|twitter\.com)\//i.test(value) && /status\//i.test(value);
     }
-    step1.classList.toggle("done", step1Done);
-    document.getElementById("step1-num").textContent = step1Done ? "✓" : "1";
-    refresh();
+    return value.indexOf(CONFIG.postId) !== -1;
   }
   function refresh() {
+    step2.classList.toggle("locked", !step1Done);
+    if (step1Done) follow.removeAttribute("aria-disabled");
+    else follow.setAttribute("aria-disabled", "true");
     var ready = step1Done && step2Done;
-    unlock.disabled = !ready;
-    unlock.textContent = ready ? "🔓 Unlock" : "🔒 Complete both steps to unlock";
-    if (!ready) wrap.classList.remove("show");
+    if (ready) {
+      unlock.href = CONFIG.continueUrl;
+      unlock.removeAttribute("aria-disabled");
+      unlock.textContent = "🔓 Unlock main content →";
+    } else {
+      unlock.href = "#";
+      unlock.setAttribute("aria-disabled", "true");
+      unlock.textContent = "🔒 Unlock main content";
+    }
   }
-  input.addEventListener("input", checkPostLink);
-  input.addEventListener("paste", function () { setTimeout(checkPostLink, 0); });
-  follow.addEventListener("click", function () {
+  continueBtn.addEventListener("click", function () {
+    var value = input.value.trim();
+    if (!value) {
+      step1Done = false;
+      msg1.textContent = "Paste the post link first."; msg1.className = "msg";
+    } else if (validPostLink(value)) {
+      step1Done = true;
+      msg1.textContent = isPlaceholder ? "✓ Post link accepted — now Step 2." : "✓ Post link verified — now Step 2.";
+      msg1.className = "msg ok";
+      step1.classList.add("done");
+      document.getElementById("step1-num").textContent = "✓";
+      follow.focus();
+    } else {
+      step1Done = false;
+      msg1.textContent = isPlaceholder ? "Paste an X post link (x.com/…/status/…)." : "This link doesn't match the original post — check and try again.";
+      msg1.className = "msg";
+      step1.classList.remove("done");
+      document.getElementById("step1-num").textContent = "1";
+    }
+    refresh();
+  });
+  input.addEventListener("keydown", function (e) { if (e.key === "Enter") continueBtn.click(); });
+  follow.addEventListener("click", function (e) {
+    if (!step1Done) { e.preventDefault(); return; }
     step2Done = true;
     step2.classList.add("done");
     document.getElementById("step2-num").textContent = "✓";
-    msg2.textContent = "✓ Thanks! Now hit Unlock below.";
+    msg2.textContent = "✓ Thanks! Now unlock the main content below.";
     msg2.className = "msg ok";
     refresh();
-  });
-  unlock.addEventListener("click", function () {
-    if (unlock.disabled) return;
-    wrap.classList.add("show");
-    unlock.style.display = "none";
-    cont.focus();
   });
   refresh();
 })();
