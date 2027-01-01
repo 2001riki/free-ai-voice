@@ -3,69 +3,70 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free AI Voices | EmmaWorkflow</title>
-<meta name="description" content="Turn your script into an AI voiceover with Speechma — a free AI tool shared by @EmmaWorkflow. Pick a voice, paste your text, and generate audio.">
-<meta property="og:title" content="Free AI Voices | EmmaWorkflow">
-<meta property="og:description" content="Turn your script into an AI voiceover. Shared by @EmmaWorkflow — AI tools, workflows and prompts.">
+<title>Free AI Tools & Workflows | EmmaWorkflow</title>
+<meta name="description" content="Free AI tools and workflows shared by @EmmaWorkflow — daily AI tool tests, useful prompts and practical workflows, explained simply.">
+<meta property="og:title" content="Free AI Tools & Workflows | EmmaWorkflow">
+<meta property="og:description" content="Daily AI tool tests, prompts and practical workflows by @EmmaWorkflow.">
 <script>
 // ============================================================
 // OWNER CONFIG — edit ONLY here in the repo (index.html).
 // Visitors cannot change these values from the public page.
 // 1) postId:      your post ID (replace the placeholder).
 //                 Share the gate link as:  ?post=YOUR_POST_ID
-// 2) continueUrl: where the Continue button goes.
+// 2) continueUrl: where the Continue button goes
+//                 (default: Digital Earning blog).
 // 3) followUrl:   where the Follow button goes.
 // ============================================================
 const CONFIG = {
   postId: "REPLACE_WITH_YOUR_POST_ID",
-  continueUrl: "https://speechma.com/",
+  continueUrl: "https://digitalearningss1.blogspot.com/",
   followUrl: "https://x.com/EmmaWorkflow"
 };
 </script>
 <style>
   * { box-sizing: border-box; }
   body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; min-height: 100vh; color: #f8fafc; background: radial-gradient(900px 500px at 20% -10%, #7c3aed55, transparent 60%), radial-gradient(900px 500px at 90% 0%, #2563eb55, transparent 60%), #0b1120; display: flex; align-items: center; justify-content: center; padding: 2rem 1rem; }
-  main { width: 100%; max-width: 680px; text-align: center; background: #ffffff0d; border: 1px solid #ffffff1f; border-radius: 24px; padding: 2.75rem 1.75rem; box-shadow: 0 24px 60px #0008; backdrop-filter: blur(8px); }
+  main { width: 100%; max-width: 700px; text-align: center; background: #ffffff0d; border: 1px solid #ffffff1f; border-radius: 24px; padding: 2.75rem 1.75rem; box-shadow: 0 24px 60px #0008; backdrop-filter: blur(8px); }
   .badge { display: inline-block; padding: .35rem .85rem; border: 1px solid #ffffff2e; border-radius: 999px; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: #c4b5fd; }
   .brand { margin-top: 1rem; font-weight: 700; color: #e2e8f0; }
   .brand span { color: #93c5fd; }
   h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.05; margin: .75rem 0 1rem; }
   h1 .grad { background: linear-gradient(90deg, #60a5fa, #a78bfa, #f472b6); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .lead { color: #cbd5e1; font-size: 1.12rem; line-height: 1.65; max-width: 34rem; margin: 0 auto; }
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin: 2rem 0 0; text-align: left; }
-  .step { background: #ffffff0a; border: 1px solid #ffffff1a; border-radius: 16px; padding: 1rem; }
-  .step b { display: block; margin-bottom: .35rem; }
-  .step p { margin: 0; color: #94a3b8; font-size: .92rem; line-height: 1.5; }
-  .num { display: inline-flex; width: 1.7rem; height: 1.7rem; align-items: center; justify-content: center; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #7c3aed); font-weight: 700; margin-bottom: .6rem; }
-  @media (max-width: 560px) { .steps { grid-template-columns: 1fr; } }
+  .lead { color: #cbd5e1; font-size: 1.12rem; line-height: 1.65; max-width: 36rem; margin: 0 auto; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin: 2rem 0 0; text-align: left; }
+  .card { background: #ffffff0a; border: 1px solid #ffffff1a; border-radius: 16px; padding: 1rem; }
+  .card .icon { font-size: 1.5rem; display: block; margin-bottom: .5rem; }
+  .card b { display: block; margin-bottom: .35rem; }
+  .card p { margin: 0; color: #94a3b8; font-size: .92rem; line-height: 1.5; }
+  @media (max-width: 560px) { .cards { grid-template-columns: 1fr; } }
   .actions { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; }
   a.button { display: inline-block; padding: 1rem 2rem; background: linear-gradient(135deg, #2563eb, #7c3aed); color: #fff; text-decoration: none; border-radius: 14px; font-weight: 700; font-size: 1.05rem; box-shadow: 0 12px 30px #2563eb55; }
   a.button:hover { filter: brightness(1.12); }
   a.button.secondary { background: transparent; border: 1px solid #475569; color: #e2e8f0; box-shadow: none; }
   a.button[aria-disabled="true"] { opacity: .45; pointer-events: none; }
   #gate-message { min-height: 1.5em; color: #fbbf24; margin: 1rem 0 0; }
-  .honest { color: #94a3b8; font-size: .88rem; line-height: 1.55; margin: 1.5rem auto 0; max-width: 32rem; }
+  .honest { color: #94a3b8; font-size: .88rem; line-height: 1.55; margin: 1.5rem auto 0; max-width: 34rem; }
   footer { margin-top: 2rem; font-size: .88rem; color: #64748b; }
 </style>
 </head>
 <body>
 <main>
-  <div class="badge">🎙️ AI Voice Tool</div>
-  <div class="brand">Shared by <span>@EmmaWorkflow</span> · AI tools &amp; workflows</div>
-  <h1>Free <span class="grad">AI Voices</span> for your next video</h1>
-  <p class="lead">No mic? No studio? No problem. Turn your script into a voiceover in minutes — pick a voice, paste your text, and let AI do the talking.</p>
-  <div class="steps">
-    <div class="step"><span class="num">1</span><b>Pick a voice</b><p>Browse the voices on Speechma and choose one that fits your content.</p></div>
-    <div class="step"><span class="num">2</span><b>Paste your script</b><p>Drop in the text you want spoken — a hook, a narration, a full script.</p></div>
-    <div class="step"><span class="num">3</span><b>Generate &amp; create</b><p>Create your audio, then add it to your video, reel or presentation.</p></div>
+  <div class="badge">🤖 AI Tools · Workflows · Prompts</div>
+  <div class="brand">Shared by <span>@EmmaWorkflow</span></div>
+  <h1>Free <span class="grad">AI Tools &amp; Workflows</span></h1>
+  <p class="lead">New AI tools drop every day — most are noise. Follow along for daily AI tool tests, copy-ready prompts and practical workflows, explained in simple steps so you can try them yourself.</p>
+  <div class="cards">
+    <div class="card"><span class="icon">🧪</span><b>Daily tool tests</b><p>We try new AI tools and share what they actually do — and what they don't.</p></div>
+    <div class="card"><span class="icon">💬</span><b>Useful prompts</b><p>Prompts you can copy, adapt and reuse for content, work and everyday tasks.</p></div>
+    <div class="card"><span class="icon">⚙️</span><b>Practical workflows</b><p>Step-by-step ways to combine tools into a workflow that saves you time.</p></div>
   </div>
   <p id="gate-message" role="status"></p>
   <div class="actions">
-    <a id="continue-button" class="button" href="#" rel="noopener" aria-disabled="true">🎧 Continue to Speechma →</a>
+    <a id="continue-button" class="button" href="#" rel="noopener" aria-disabled="true">Continue →</a>
     <a id="follow-button" class="button secondary" href="#" rel="noopener" target="_blank">Follow @EmmaWorkflow</a>
   </div>
-  <p class="honest">Honest note: this page simply links you to Speechma, a third-party tool. What is free, and any limits or terms, are set by Speechma — please check on their site. Follow @EmmaWorkflow for more AI tools, workflows and prompts.</p>
-  <footer>Free AI Voices · EmmaWorkflow</footer>
+  <p class="honest">Honest note: tools, features and free plans change often and are set by each tool's own site — always check there before you rely on one. Nothing here promises income or results; test, learn and decide for yourself.</p>
+  <footer>Free AI Tools &amp; Workflows · EmmaWorkflow</footer>
 </main>
 <script>
 (function () {
