@@ -5,28 +5,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Free AI Voices | EmmaWorkflow</title>
 <meta name="description" content="Free AI Voices by EmmaWorkflow — continue to Speechma to create AI voiceovers for free.">
-<!-- POST_ID: REPLACE_WITH_YOUR_POST_ID -->
+<script>
+// ============================================================
+// OWNER CONFIG — edit ONLY here in the repo (index.html).
+// Visitors cannot change these values from the public page.
+// 1) postId:      your post ID (replace the placeholder).
+//                 Share the gate link as:  ?post=YOUR_POST_ID
+// 2) continueUrl: where the Continue button goes.
+// 3) followUrl:   where the Follow button goes.
+// ============================================================
+const CONFIG = {
+  postId: "REPLACE_WITH_YOUR_POST_ID",
+  continueUrl: "https://speechma.com/",
+  followUrl: "https://x.com/EmmaWorkflow"
+};
+</script>
 <style>
   body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #0f172a; color: #f8fafc; }
   main { max-width: 560px; padding: 2.5rem 1.5rem; text-align: center; }
   .brand { letter-spacing: .12em; text-transform: uppercase; font-size: .8rem; color: #94a3b8; }
   h1 { font-size: 2.5rem; margin: .5rem 0 1rem; }
   p { color: #cbd5e1; line-height: 1.6; }
-  a.button { display: inline-block; margin-top: 1.5rem; padding: .9rem 1.8rem; background: #2563eb; color: #fff; text-decoration: none; border-radius: .6rem; font-weight: 600; }
+  .actions { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
+  a.button { display: inline-block; padding: .9rem 1.8rem; background: #2563eb; color: #fff; text-decoration: none; border-radius: .6rem; font-weight: 600; }
   a.button:hover { background: #1d4ed8; }
+  a.button.secondary { background: transparent; border: 1px solid #475569; color: #e2e8f0; }
+  a.button[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+  #gate-message { min-height: 1.5em; color: #fbbf24; }
   footer { margin-top: 2.5rem; font-size: .85rem; color: #64748b; }
 </style>
 </head>
 <body>
-<main data-post-id="REPLACE_WITH_YOUR_POST_ID">
+<main>
   <div class="brand">EmmaWorkflow</div>
   <h1>Free AI Voices</h1>
   <p>Create natural-sounding AI voiceovers for free. Continue to Speechma to pick a voice, paste your script, and generate your audio.</p>
-  <a class="button" href="https://speechma.com/" rel="noopener">Continue to Speechma</a>
+  <p id="gate-message" role="status"></p>
+  <div class="actions">
+    <a id="continue-button" class="button" href="#" rel="noopener" aria-disabled="true">Continue to Speechma</a>
+    <a id="follow-button" class="button secondary" href="#" rel="noopener" target="_blank">Follow EmmaWorkflow</a>
+  </div>
   <footer>Free AI Voices &middot; EmmaWorkflow</footer>
 </main>
 <script>
-  const POST_ID = "REPLACE_WITH_YOUR_POST_ID";
+(function () {
+  var continueButton = document.getElementById("continue-button");
+  var followButton = document.getElementById("follow-button");
+  var message = document.getElementById("gate-message");
+  followButton.href = CONFIG.followUrl;
+  var params = new URLSearchParams(window.location.search);
+  var incomingPostId = params.get("post") || params.get("postId") || "";
+  var isPlaceholder = !CONFIG.postId || CONFIG.postId === "REPLACE_WITH_YOUR_POST_ID";
+  // Valid post link: ?post=<postId> matching CONFIG.postId.
+  // While postId is still the placeholder, Continue stays enabled for preview.
+  var isValidPostLink = isPlaceholder || incomingPostId === CONFIG.postId;
+  if (isValidPostLink) {
+    continueButton.href = CONFIG.continueUrl;
+    continueButton.removeAttribute("aria-disabled");
+    message.textContent = "";
+  } else {
+    continueButton.href = "#";
+    continueButton.setAttribute("aria-disabled", "true");
+    message.textContent = "Please open this page from the original post link to continue.";
+  }
+})();
 </script>
 </body>
 </html>
